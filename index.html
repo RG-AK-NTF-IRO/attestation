@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АТТЕСТАЦИЯ ПЕДАГОГИЧЕСКИХ РАБОТНИКОВ СВЕРДЛОВСКОЙ ОБЛАСТИ — РГ АК при ИРО (НТФ ИРО)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И ПАЛИТРА ФЛАГА СВЕРДЛОВСКОЙ ОБЛАСТИ
+       ========================================================================== */
+    :root {
+      --bg-page: #F4F7FB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EEF3FA;
+      --border-card: #DCE5F0;
+      --border-strong: #C3D3E6;
+
+      /* Цвета флага Свердловской области */
+      --azure: #0052B4;
+      --azure-hover: #003E8A;
+      --azure-soft: #E8F1FC;
+      --malachite: #008A45;
+      --malachite-hover: #006E37;
+      --malachite-soft: #E6F5ED;
+
+      /* Типографика */
+      --text-main: #162235;
+      --text-muted: #4F607A;
+      --text-light: #6B7C95;
+
+      /* Тени и скругления */
+      --shadow-sm: 0 2px 8px rgba(22, 34, 53, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 82, 180, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       ДЕКОРАТИВНАЯ ПОЛОСА ФЛАГА СВЕРДЛОВСКОЙ ОБЛАСТИ (7 : 9 : 1 : 3)
+       ========================================================================== */
+    .flag-stripe {
+      width: 100%;
+      height: 16px;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid #D5E0EE;
+      border-bottom: 1px solid #D5E0EE;
+      background-color: #FFFFFF;
+    }
+
+    .flag-stripe__white-top {
+      flex: 7;
+      background-color: #FFFFFF;
+    }
+
+    .flag-stripe__azure {
+      flex: 9;
+      background-color: var(--azure);
+    }
+
+    .flag-stripe__white-mid {
+      flex: 1;
+      background-color: #FFFFFF;
+    }
+
+    .flag-stripe__malachite {
+      flex: 3;
+      background-color: var(--malachite);
+    }
+
+    /* ==========================================================================
+       ОДНОКОЛОНОЧНЫЙ КОНТЕЙНЕР (MAX-WIDTH: 960PX)
+       ========================================================================== */
+    .page-wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title__bar {
+      width: 4px;
+      min-width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--azure) 0%, var(--malachite) 100%);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       ШАПКА (HERO)
+       ========================================================================== */
+    .hero-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7FAFF 65%, #F2FAF6 100%);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-content {
+      min-width: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--azure-soft);
+      border: 1px solid #C6DCF7;
+      color: var(--azure);
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      max-width: 100%;
+    }
+
+    .mini-flag {
+      display: inline-flex;
+      flex-direction: column;
+      width: 22px;
+      min-width: 22px;
+      height: 15px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid #B8CAE0;
+    }
+
+    .mini-flag__w1 { flex: 7; background: #FFFFFF; }
+    .mini-flag__az { flex: 9; background: var(--azure); }
+    .mini-flag__w2 { flex: 1; background: #FFFFFF; }
+    .mini-flag__ma { flex: 3; background: var(--malachite); }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .hero-lead {
+      margin: 0 0 18px;
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-nav__link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .hero-nav__link:hover {
+      border-color: var(--azure);
+      color: var(--azure);
+      background-color: var(--azure-soft);
+    }
+
+    .hero-visual {
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       БЛОК КОНТАКТНЫХ ДАННЫХ (В ОДНУ КОЛОНКУ)
+       ========================================================================== */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-row {
+      background-color: var(--bg-subtle);
+      border: 1px solid #E1E9F4;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-row__label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+    }
+
+    .contact-row__value-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .contact-row__value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .contact-row__link {
+      color: var(--azure);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contact-row__link:hover {
+      color: var(--azure-hover);
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--azure);
+      color: var(--azure);
+      background-color: var(--azure-soft);
+    }
+
+    /* ==========================================================================
+       ВЫДЕЛЕННЫЙ ЦВЕТНЫМ ГРАДИЕНТОМ БЛОК КУРСОВ ПОВЫШЕНИЯ КВАЛИФИКАЦИИ
+       ========================================================================== */
+    .pk-gradient-card {
+      background: linear-gradient(135deg, #00479E 0%, #0052B4 48%, #007A43 100%);
+      border: 1px solid #003E8A;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(0, 82, 180, 0.22);
+    }
+
+    .pk-gradient-card__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .pk-gradient-card__title {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+
+    .pk-gradient-card__text {
+      margin: 0 0 20px;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .pk-white-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      background-color: #FFFFFF;
+      color: var(--azure);
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      transition: transform 0.14s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pk-white-btn:hover {
+      background-color: #F2F7FF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==========================================================================
+       СТРОКА ЖИВОГО ПОИСКА ПО ДОКУМЕНТАМ
+       ========================================================================== */
+    .search-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box__icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-box__input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #F9FBFE;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-box__input:focus {
+      outline: none;
+      border-color: var(--azure);
+      background-color: #FFFFFF;
+    }
+
+    .search-box__clear {
+      position: absolute;
+      right: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background-color: #E2E9F3;
+      color: var(--text-main);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .search-box__clear.is-visible {
+      display: inline-flex;
+    }
+
+    .search-meta {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-tag {
+      border: 1px solid var(--border-card);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .quick-tag:hover {
+      border-color: var(--azure);
+      color: var(--azure);
+      background-color: var(--azure-soft);
+    }
+
+    /* ==========================================================================
+       11 ТЕМАТИЧЕСКИХ КАРТОЧЕК (СТРОГО В ОДНУ КОЛОНКУ)
+       ========================================================================== */
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .doc-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-left: 4px solid var(--azure);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+      min-width: 0;
+    }
+
+    .doc-card--malachite {
+      border-left-color: var(--malachite);
+    }
+
+    .doc-card.is-hidden {
+      display: none;
+    }
+
+    .doc-card__title {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text-main);
+    }
+
+    .doc-card__desc {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      line-height: 1.58;
+      color: var(--text-muted);
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .file-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background-color: #F9FBFE;
+      border: 1px solid var(--border-card);
+      transition: all 0.16s ease;
+      min-width: 0;
+    }
+
+    .file-btn:hover {
+      border-color: var(--azure);
+      background-color: var(--azure-soft);
+      transform: translateY(-1px);
+    }
+
+    .file-btn--malachite {
+      background-color: var(--malachite);
+      border-color: var(--malachite);
+      color: #FFFFFF;
+    }
+
+    .file-btn--malachite:hover {
+      background-color: var(--malachite-hover);
+      border-color: var(--malachite-hover);
+    }
+
+    .file-btn--green-outline {
+      background-color: var(--malachite-soft);
+      border-color: #B9E2CC;
+      color: var(--malachite);
+    }
+
+    .file-btn--green-outline:hover {
+      background-color: var(--malachite);
+      border-color: var(--malachite);
+      color: #FFFFFF;
+    }
+
+    .ext-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ext-badge--docx {
+      background-color: #E3EEFC;
+      color: #004A9F;
+      border: 1px solid #C2D9F7;
+    }
+
+    .ext-badge--pdf {
+      background-color: #FCE8E8;
+      color: #A82020;
+      border: 1px solid #F5C6C6;
+    }
+
+    .ext-badge--zip {
+      background-color: #FEF3DF;
+      color: #8F5B00;
+      border: 1px solid #F5DDA8;
+    }
+
+    .ext-badge--rar {
+      background-color: #F2E8FC;
+      color: #6B21A8;
+      border: 1px solid #DEC4F7;
+    }
+
+    .ext-badge--site {
+      background-color: #FFFFFF;
+      color: var(--malachite);
+      border: 1px solid #B9E2CC;
+    }
+
+    .ext-badge--chat {
+      background-color: #FFFFFF;
+      color: var(--malachite);
+      border: 1px solid #FFFFFF;
+    }
+
+    .file-btn__body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .file-btn__name {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .file-btn__note {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .empty-results {
+      display: none;
+      text-align: center;
+      padding: 28px 20px;
+      background-color: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .empty-results.is-visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       ПОДВАЛ И УВЕДОМЛЕНИЯ (TOAST)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-card);
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+      background-color: var(--text-main);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--malachite);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      max-width: min(360px, calc(100vw - 32px));
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+      }
+
+      .card,
+      .doc-card,
+      .pk-gradient-card,
+      .search-panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Верхняя декоративная полоса флага Свердловской области (7 : 9 : 1 : 3) -->
+  <div class="flag-stripe" aria-hidden="true">
+    <div class="flag-stripe__white-top"></div>
+    <div class="flag-stripe__azure"></div>
+    <div class="flag-stripe__white-mid"></div>
+    <div class="flag-stripe__malachite"></div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- ======================================================================
+         1. ШАПКА СТРАНИЦЫ (HERO)
+         ====================================================================== -->
+    <header class="hero-card">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="mini-flag" aria-hidden="true">
+            <span class="mini-flag__w1"></span>
+            <span class="mini-flag__az"></span>
+            <span class="mini-flag__w2"></span>
+            <span class="mini-flag__ma"></span>
+          </span>
+          <span>РГ АК при ИРО (НТФ ИРО) • Аттестация педагогических работников Свердловской области</span>
+        </div>
+
+        <h1 class="hero-title">АТТЕСТАЦИЯ ПЕДАГОГИЧЕСКИХ РАБОТНИКОВ СВЕРДЛОВСКОЙ ОБЛАСТИ</h1>
+        <p class="hero-lead">Информация о работе РГ АК при ИРО (НТФ ИРО)</p>
+
+        <nav class="hero-nav" aria-label="Навигация по разделам">
+          <a href="#contacts-section" class="hero-nav__link">Контакты</a>
+          <a href="#pk-section" class="hero-nav__link">Повышение квалификации</a>
+          <a href="#documents-section" class="hero-nav__link">Документы и формы</a>
+        </nav>
+      </div>
+
+      <!-- Векторная иллюстрация: Уральские горы, ветвь рябины, портфолио (1КК/ВКК), книга, перо, малахитовая печать -->
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 340 240" width="340" height="240" style="width:100%; max-width:340px; height:auto; display:block; margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#162235" flood-opacity="0.08"/>
+            </filter>
+          </defs>
+
+          <!-- Силуэт Уральских гор на фоне -->
+          <path d="M10 196 L75 114 L130 164 L195 94 L265 160 L330 196 Z" fill="#E8F0FA"/>
+          <path d="M75 114 L93 131 L82 137 L73 129 L61 138 Z" fill="#FFFFFF"/>
+          <path d="M195 94 L215 114 L203 120 L193 111 L180 121 Z" fill="#FFFFFF"/>
+
+          <!-- Декоративная ветвь уральской рябины (справа сверху) -->
+          <g transform="translate(246, 18)">
+            <path d="M8 52 Q32 34 62 12" fill="none" stroke="#008A45" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="26" cy="28" rx="9" ry="4.5" transform="rotate(-38 26 28)" fill="#008A45" fill-opacity="0.85"/>
+            <ellipse cx="44" cy="18" rx="9" ry="4.5" transform="rotate(-32 44 18)" fill="#008A45" fill-opacity="0.85"/>
+            <ellipse cx="38" cy="40" rx="9" ry="4.5" transform="rotate(18 38 40)" fill="#006E37" fill-opacity="0.85"/>
+            <ellipse cx="55" cy="29" rx="8" ry="4" transform="rotate(14 55 29)" fill="#006E37" fill-opacity="0.85"/>
+            <!-- Гроздь ягод рябины -->
+            <circle cx="14" cy="54" r="4.2" fill="#D94136"/>
+            <circle cx="22" cy="57" r="4.2" fill="#E64C40"/>
+            <circle cx="17" cy="62" r="4.2" fill="#C9362C"/>
+            <circle cx="26" cy="63" r="3.8" fill="#D94136"/>
+          </g>
+
+          <!-- Белая карточка аттестационного портфолио -->
+          <g filter="url(#cardShadow)">
+            <rect x="58" y="24" width="184" height="168" rx="14" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="2"/>
+          </g>
+
+          <!-- Лента в цветах флага Свердловской области в верхней части карточки -->
+          <rect x="74" y="38" width="152" height="4" rx="2" fill="#E8F0FA"/>
+          <rect x="74" y="42" width="152" height="6" rx="1" fill="#0052B4"/>
+          <rect x="74" y="49" width="152" height="4" rx="1" fill="#008A45"/>
+
+          <!-- Строки аттестационного портфолио -->
+          <rect x="74" y="64" width="96" height="7" rx="3.5" fill="#162235" fill-opacity="0.82"/>
+          <rect x="74" y="78" width="136" height="5" rx="2.5" fill="#C8D6E8"/>
+          <rect x="74" y="88" width="114" height="5" rx="2.5" fill="#C8D6E8"/>
+
+          <!-- График квалификационных категорий: 1КК и ВКК -->
+          <rect x="74" y="104" width="118" height="72" rx="8" fill="#F4F7FB" stroke="#E1E9F4" stroke-width="1.5"/>
+          <rect x="92" y="134" width="32" height="32" rx="4" fill="#0052B4"/>
+          <text x="108" y="127" text-anchor="middle" fill="#0052B4" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">1КК</text>
+          <rect x="138" y="122" width="32" height="44" rx="4" fill="#008A45"/>
+          <text x="154" y="116" text-anchor="middle" fill="#008A45" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700">ВКК</text>
+
+          <!-- Раскрытая книга и перьевая ручка -->
+          <g transform="translate(26, 148)">
+            <rect x="0" y="6" width="76" height="52" rx="10" fill="#0052B4"/>
+            <path d="M38 14 C30 10, 16 10, 10 14 L10 48 C16 44, 30 44, 38 48 C46 44, 60 44, 66 48 L66 14 C60 10, 46 10, 38 14 Z" fill="#FFFFFF"/>
+            <line x1="38" y1="14" x2="38" y2="48" stroke="#0052B4" stroke-width="2"/>
+            <line x1="16" y1="22" x2="32" y2="22" stroke="#C8D6E8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="30" x2="32" y2="30" stroke="#C8D6E8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="22" x2="60" y2="22" stroke="#C8D6E8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="30" x2="60" y2="30" stroke="#C8D6E8" stroke-width="2" stroke-linecap="round"/>
+
+            <!-- Перьевая ручка -->
+            <g transform="translate(82, 4)">
+              <rect x="0" y="0" width="22" height="54" rx="8" fill="#FFFFFF" stroke="#D5E0EE" stroke-width="1.5"/>
+              <path d="M11 8 L17 24 L14 42 L8 42 L5 24 Z" fill="#008A45"/>
+              <circle cx="11" cy="24" r="2" fill="#FFFFFF"/>
+              <line x1="11" y1="8" x2="11" y2="22" stroke="#FFFFFF" stroke-width="1.5"/>
+              <rect x="7" y="43" width="8" height="4" rx="1.5" fill="#0052B4"/>
+            </g>
+          </g>
+
+          <!-- Малахитовая печать подтверждения -->
+          <g>
+            <circle cx="248" cy="144" r="36" fill="#008A45"/>
+            <circle cx="248" cy="144" r="28" fill="none" stroke="#E6F5ED" stroke-width="2.5"/>
+            <path d="M235 144 L244 153 L262 135" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. БЛОК «КОНТАКТНЫЕ ДАННЫЕ»
+         ====================================================================== -->
+    <section id="contacts-section" class="card" aria-labelledby="contacts-heading">
+      <h2 id="contacts-heading" class="card-title">
+        <span class="card-title__bar" aria-hidden="true"></span>
+        <span>Контактные данные</span>
+      </h2>
+
+      <div class="contact-list">
+        <div class="contact-row">
+          <span class="contact-row__label">Адрес</span>
+          <div class="contact-row__value">622036, г. Нижний Тагил, пр. Мира, 31 (каб. № 10)</div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-row__label">Электронный адрес</span>
+          <div class="contact-row__value-wrap">
+            <a href="mailto:attfiro@gmail.com" class="contact-row__value contact-row__link">attfiro@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="attfiro@gmail.com">Копировать</button>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-row__label">Телефон</span>
+          <div class="contact-row__value-wrap">
+            <a href="tel:+79086301928" class="contact-row__value contact-row__link">+79086301928</a>
+            <button type="button" class="copy-btn" data-copy="+79086301928">Копировать</button>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-row__label">Режим работы</span>
+          <div class="contact-row__value">Пн–чт с 08-30 до 17-00, пт до 16-00. Обед с 12-30 до 13-00.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ВЫДЕЛЕННЫЙ ГРАДИЕНТНЫЙ БЛОК: ПРОГРАММА ПОВЫШЕНИЯ КВАЛИФИКАЦИИ
+         ====================================================================== -->
+    <section id="pk-section" class="pk-gradient-card" aria-labelledby="pk-heading">
+      <div class="pk-gradient-card__badge">40 часов • ДОТ • Внебюджет</div>
+      <h2 id="pk-heading" class="pk-gradient-card__title">
+        Программа повышения квалификации для специалистов по аттестации педагогов
+      </h2>
+      <p class="pk-gradient-card__text">
+        Нижнетагильский филиал ГАОУ ДПО СО «Институт развития образования» реализует (на внебюджетной основе) программу повышения квалификации: «Оценка результатов профессиональной деятельности аттестующихся работников организаций, осуществляющих образовательную деятельность». Модуль «Развитие профессиональной компетентности специалистов, привлекаемых к осуществлению всестороннего анализа результатов профессиональной деятельности педагогических работников, аттестующихся в целях установления квалификационных категорий», обучение с использованием ДОТ (40 часов)».
+      </p>
+      <a href="https://forms.gle/SWS2SwDCanhcR68N8" target="_blank" rel="noopener noreferrer" class="pk-white-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        <span>Подать заявку на обучение</span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         4. БЫСТРЫЙ ЖИВОЙ ПОИСК ПО ДОКУМЕНТАМ И РАЗДЕЛАМ
+         ====================================================================== -->
+    <section id="documents-section" class="search-panel" aria-label="Поиск по документам">
+      <div class="search-box">
+        <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="docSearchInput" type="search" class="search-box__input" placeholder="Быстрый поиск по документам, номерам приказов (196, 798-Д, 1144-Д, 369-Д) или разделам..." aria-label="Поиск по документам">
+        <button type="button" id="docSearchClear" class="search-box__clear" aria-label="Очистить поиск">&times;</button>
+      </div>
+
+      <div class="search-meta">
+        <span>Быстрый выбор:</span>
+        <button type="button" class="quick-tag" data-query="2026">2026</button>
+        <button type="button" class="quick-tag" data-query="Заявление">Заявление</button>
+        <button type="button" class="quick-tag" data-query="196">Приказ №196</button>
+        <button type="button" class="quick-tag" data-query="1144-Д">№1144-Д</button>
+        <button type="button" class="quick-tag" data-query="798-Д">№798-Д</button>
+        <button type="button" class="quick-tag" data-query="369-Д">№369-Д</button>
+        <button type="button" class="quick-tag" data-query="Соглашение">Соглашение</button>
+        <span id="searchCount" style="margin-left: auto; font-weight: 600;">Показано разделов: 11 из 11</span>
+      </div>
+    </section>
+
+    <div id="docEmptyState" class="empty-results">
+      По вашему запросу разделы и документы не найдены. Попробуйте изменить запрос или очистить строку поиска.
+    </div>
+
+    <!-- ======================================================================
+         5. ВСЕ 11 ТЕМАТИЧЕСКИХ КАРТОЧЕК В СТРОГОЙ ОДНОКОЛОНОЧНОЙ СЕТКЕ
+         ====================================================================== -->
+    <main class="cards-stack" id="cardsStack">
+
+      <!-- Карточка 1 -->
+      <article class="doc-card doc-card--malachite">
+        <h2 class="doc-card__title">В помощь аттестующимся, специалистам, организаторам аттестации и ответственным за КАИС ИРО</h2>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/icTWK9EOBeXtxw" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--docx">DOCX</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Вопросы-ответы АПР СО.docx</span>
+            </span>
+          </a>
+
+          <a href="https://disk.yandex.ru/i/YG0DjlGO9STFCw" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Разъяснения по предъявлению результатов профессиональной деятельности.pdf</span>
+            </span>
+          </a>
+
+          <a href="https://disk.yandex.ru/i/_Ad8lpQ39zzkFQ" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Подача заявления через ГОСУСЛУГИ.pdf</span>
+            </span>
+          </a>
+
+          <a href="https://disk.yandex.ru/d/5YrMWrGD_nLDlQ" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--zip">ZIP</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">В помощь 2026.zip</span>
+            </span>
+          </a>
+
+          <a href="https://max.ru/join/7dsKeqdLNFMYBtqHsuY_GMwK4b5VRf3zreP6Xd0HbeU" target="_blank" rel="noopener noreferrer" class="file-btn file-btn--malachite">
+            <span class="ext-badge ext-badge--chat">Чат MAX</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Чат для аттестующихся педагогов региона в мессенджере MAX</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 2 -->
+      <article class="doc-card doc-card--malachite">
+        <h2 class="doc-card__title">Формы документов для аттестации педагогов</h2>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/2aFUGQtl22Rkaw" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--docx">DOCX</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Заявление.docx</span>
+              <span class="file-btn__note">(для личной подачи, непосредственно в АК, при себе иметь паспорт гражданина Российской Федерации)</span>
+            </span>
+          </a>
+
+          <a href="https://disk.yandex.ru/d/G0lGog3QYSg-Fg" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--zip">ZIP</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Формы оценки 2026 (1КК, ВКК).zip</span>
+            </span>
+          </a>
+
+          <a href="https://disk.yandex.ru/d/xV49m6nO9bfmWw" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--zip">ZIP</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Инструментарий оценки (педагог-методист, педагог-наставник).zip</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 3 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">Порядок проведения аттестации педагогических работников</h2>
+        <p class="doc-card__desc">
+          Размещаем приказ Министерства просвещения РФ от 24 марта 2023 г. №196 «Об утверждении Порядка проведения аттестации педагогических работников организаций, осуществляющих образовательную деятельность».
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/Px381lczyPEHig" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Порядок аттестации 2023.pdf</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 4 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">Соглашение на 2024-2026 г.г.</h2>
+        <p class="doc-card__desc">
+          Размещаем СОГЛАШЕНИЕ между Министерством образования и молодежной политики Свердловской области и Свердловской областной организацией Профсоюза работников народного образования и науки Российской Федерации на 2024-2026 г.г.
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/1PMKwUBEIHRj3g" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Соглашение 2024-2026.pdf</span>
+            </span>
+          </a>
+
+          <a href="https://www.eseur.ru/sverdlovsk/Soglasheniya/" target="_blank" rel="noopener noreferrer" class="file-btn file-btn--green-outline">
+            <span class="ext-badge ext-badge--site">САЙТ</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Все изменения (сайт профсоюза)</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 5 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">Административный регламент</h2>
+        <p class="doc-card__desc">
+          Размещаем приказ Министерства образования Свердловской области №1144-Д от 2 декабря 2022 г. «Об утверждении Административного регламента предоставления Министерством образования и молодежной политики Свердловской области государственной услуги «Аттестация педагогических работников организаций, осуществляющих образовательную деятельность и находящихся в ведении субъекта Российской Федерации, педагогических работников муниципальных и частных организаций, осуществляющих образовательную деятельность» (с изменениями и дополнениями).
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/5vCf_0lFuNTpHg" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Адм. регламент (с изм. от 21.08.2025).pdf</span>
+            </span>
+          </a>
+
+          <a href="https://disk.yandex.ru/i/9HGaXpT4t9CD0w" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Адм. регламент (с изм. от 17.12.2025).pdf</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 6 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">Состав АК, специалистов</h2>
+        <p class="doc-card__desc">
+          Размещаем приказ Министерства образования Свердловской области №798-Д от 18.11.2025 г. «О создании аттестационной комиссии Министерства образования Свердловской области и утверждении состава специалистов, привлекаемых для осуществления всестороннего анализа профессиональной деятельности педагогических работников, аттестующихся в целях установления первой, высшей квалификационных категорий».
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/DpN-XmF7ZTJ9LQ" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Приказ 798 (2025).pdf</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 7 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">
+          Об утверждении регламента работы Аттестационной комиссии Министерства образования и молодежной политики Свердловской области и условий привлечения специалистов для осуществления всестороннего анализа профессиональной деятельности педагогических работников, аттестующихся в целях установления квалификационных категорий
+        </h2>
+        <p class="doc-card__desc">
+          Размещаем приказ Министерства образования Свердловской области №369-Д от 17.03.2023г. «Об утверждении регламента работы Аттестационной комиссии Министерства образования и молодежной политики Свердловской области и условий привлечения специалистов для осуществления всестороннего анализа профессиональной деятельности педагогических работников, аттестующихся в целях установления квалификационных категорий» (с изменениями и дополнениями).
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/lw2fDLd4cZjQxw" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Регламент АК (с изм. от 21.08.2025).pdf</span>
+            </span>
+          </a>
+
+          <a href="https://disk.yandex.ru/i/IxUGw6nYRk-hcQ" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Регламент АК (с изм. от 17.12.2025).pdf</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 8 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">
+          Письмо Министерства просвещения Российской Федерации от 24.01.2023 №АБ-162/08 (тренер, тренер-преподаватель)
+        </h2>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/d/8LJ9NUGON3w-2w" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--zip">ZIP</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Письмо.zip</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 9 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">
+          Проведение оценки профессиональной деятельности с целью подтверждения соответствия занимаемой должности
+        </h2>
+        <p class="doc-card__desc">
+          Размещаем методические рекомендации ГАОУ ДПО СО «ИРО» по проведению оценки профессиональной деятельности педагогических работников организаций, осуществляющих образовательную деятельность на территории Свердловской области, с целью подтверждения соответствия занимаемой должности.
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/d/1tQTuffsI0umnA" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--zip">ZIP</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">метод. рекомендации.zip</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 10 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">
+          О квалификационных требованиях к педагогическим работникам организаций, реализующих программы дошкольного и общего образования
+        </h2>
+        <p class="doc-card__desc">
+          Размещаем письмо Министерства образования и науки РФ от 10 августа 2015 г. №08-1240 «О квалификационных требованиях к педагогическим работникам организаций, реализующих программы дошкольного и общего образования».
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/i/yACCPGs_VRjr_g" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--pdf">PDF</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Письмо Минобрнауки РФ от 10 августа 2015 г.pdf</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Карточка 11 -->
+      <article class="doc-card">
+        <h2 class="doc-card__title">
+          О направлении письма по вопросам реализации права педагогических работников на дополнительное профессиональное образование
+        </h2>
+        <p class="doc-card__desc">
+          Размещаем письмо Министерства общего и профессионального образования Свердловской области от 07.04.2015г. № 02-11-05/2581 «О направлении письма по вопросам реализации права педагогических работников на дополнительное профессиональное образование».
+        </p>
+        <div class="file-list">
+          <a href="https://disk.yandex.ru/d/iIYsnp8hYCPu8A" target="_blank" rel="noopener noreferrer" class="file-btn">
+            <span class="ext-badge ext-badge--rar">RAR</span>
+            <span class="file-btn__body">
+              <span class="file-btn__name">Письмо от 07.04.2015г. № 02-11-05/2581.rar</span>
+            </span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+
+  </div>
+
+  <!-- ======================================================================
+       6. ПОДВАЛ СТРАНИЦЫ И НИЖНЯЯ ПОЛОСА ФЛАГА СВЕРДЛОВСКОЙ ОБЛАСТИ
+       ====================================================================== -->
+  <footer class="site-footer">
+    <strong>РГ АК при ИРО (НТФ ИРО)</strong> • 622036, г. Нижний Тагил, пр. Мира, 31 (каб. № 10)<br>
+    Тел.: +79086301928 • E-mail: attfiro@gmail.com • Пн–чт с 08-30 до 17-00, пт до 16-00. Обед с 12-30 до 13-00.
+  </footer>
+
+  <div class="flag-stripe" aria-hidden="true">
+    <div class="flag-stripe__white-top"></div>
+    <div class="flag-stripe__azure"></div>
+    <div class="flag-stripe__white-mid"></div>
+    <div class="flag-stripe__malachite"></div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(text) {
+        if (!toastEl) return;
+        toastEl.textContent = text;
+        toastEl.classList.add('is-shown');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-shown');
+        }, 3000);
+      }
+
+      // Копирование электронной почты и телефона
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const value = btn.getAttribute('data-copy') || '';
+          const tempInput = document.createElement('textarea');
+          tempInput.value = value;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Скопировано: ' + value);
+          } catch (e) {
+            showToast('Не удалось скопировать: ' + value);
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+
+      // Живой поиск по 11 тематическим карточкам
+      const searchInput = document.getElementById('docSearchInput');
+      const clearBtn = document.getElementById('docSearchClear');
+      const countEl = document.getElementById('searchCount');
+      const emptyEl = document.getElementById('docEmptyState');
+      const cards = Array.from(document.querySelectorAll('#cardsStack .doc-card'));
+      const quickTags = document.querySelectorAll('.quick-tag');
+
+      function filterDocuments() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        clearBtn.classList.toggle('is-visible', q.length > 0);
+
+        let visible = 0;
+        cards.forEach(function (card) {
+          const match = !q || card.textContent.toLowerCase().includes(q);
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible++;
+        });
+
+        countEl.textContent = 'Показано разделов: ' + visible + ' из ' + cards.length;
+        emptyEl.classList.toggle('is-visible', visible === 0);
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterDocuments);
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          filterDocuments();
+          searchInput.focus();
+        });
+      }
+
+      quickTags.forEach(function (tag) {
+        tag.addEventListener('click', function () {
+          searchInput.value = tag.getAttribute('data-query') || '';
+          filterDocuments();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
